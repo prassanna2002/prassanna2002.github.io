@@ -180,7 +180,7 @@ main,footer,.tl{overflow-x:clip}
 <section class="tl" id="tl" aria-label="Showreel timeline"><div class="in">
 <div class="ctl"><button id="play">Play</button><span id="now"></span><output id="time"></output></div>
 <div class="tracks"><div class="tr" id="tC"></div><div id="tV"></div><div id="tA"></div><div id="head"></div><input id="seek" type="range" min="0" step=".05" value="0" aria-label="Scrub the showreel"></div>
-<p class="note">Work from every section below, shown full frame: practice edits, AI samples and a brand ad. Pick a label or drag the red playhead to move through it.</p>
+<p class="note">Keep your eye on the circle. It runs through practice edits, AI samples and a brand ad. Pick a label or drag the red playhead to move through it.</p>
 </div></section>
 <main>
 <section class="band" id="work"><div class="in"><h2>Different videos need different edits</h2><p class="lead">An ad has to sell in seconds. A podcast needs its best moment found. A film needs room to breathe. I edit for what each one has to do.</p><div id="rows"></div></div></section>
@@ -205,8 +205,8 @@ const NAME='Praassanna Kuumar', EMAIL='prassanna2002@gmail.com';
 // Each name is a video file next to this page, with a .jpg still of the same name
 const SHOWREEL='showreel';
 // Showreel sections: label, start in seconds
-const CUTS=[['Open',0],['Ads',8],['Reels',18],['Films',28],['Animation',38],['Design',56],['Contact',60]], END=65;
-const WAVE='7938587aa99bcbeeeegfgtwuzywuwqflemfopiqopkmj213457sgbnmccqhaloebmhoklnhqkrhsnunmjqnpmnjgfa45dripppllkhkhkelqhnopnnnibogkkrhrhpolpksgqlugmfhogciofdpiafrhooplml316545qhqkpqhqjrisotojsgrlnnosgskwjpiropknlhlglemrhoppkmwqtprrrpj522110000';
+const CUTS=[['Open',0],['Name',8],['Ads',11],['Reels',17],['Films',23.8],['Animation',30.2],['Everything',36],['Contact',40.8]], END=49.5;
+const WAVE='1171c94e9h6ed7hdedenimimjkiei8e9aebebjxtwzwnwxxwrg5fbakdjkkgdjgiffgdf5g9eb6gbhgcihiljklfbj8h4bfeg7gfbffhfh69e8h4jhhkhjhjfhggg5ebaf4gdhb6hchkkhihdgdjd6gbggcgaghgeec5g8h4bkjieiheihhejgfjhjjkiig0g0b2ac3c1g3680g1b48d0b6168fagddb7c281531';
 const REELS=[
  {f:'ad-trinova',t:'Trinova: Winter doesn’t wait',d:'A 32-second hoodie ad in Hindi for Trinova, a local custom print brand. Shot on a rooftop, then cut out and moved into a studio, with big type behind the speaker and an AI-generated music track',tag:'Brand ad',did:['Cut the speaker out of the rooftop footage and moved the scene into a studio','Set big type behind the speaker, timed to each line','Finished the sound with an AI-generated music track']},
  {f:'ai-editor-weapon',t:'The editor is the weapon',d:'One plain chair, one empty room, and a playhead that cuts the frame open. A 40-second 3D reel about what editing really does. Pictures, music, sound and voice made with AI tools and Blender',tag:'AI sample'},
@@ -256,7 +256,7 @@ $('bigx').onclick=()=>$('big').close();$('big').onclick=e=>{if(e.target===$('big
 $('does').innerHTML=[['Story and structure','Finding the strongest moments and putting them in the right order.'],['Pacing and cuts','Tight where it should move, slow where it should land.'],['Captions and titles','Clear on a small screen, and styled to match your brand.'],['Color','Balanced shots that match each other, then a look that fits the mood.'],['Sound and music','Clean voices first, then music and effects around them.'],['Motion graphics','Animated titles, callouts and simple charts that explain the point.'],['Multicam','Switching between cameras so conversations feel natural.'],['Versions for each platform','One edit, reframed and trimmed for every place you post.'],['Thumbnails','One clear idea, readable at the size of a postage stamp.'],['Banners','Headers for websites, stores and campaigns.'],['Channel art','YouTube banners that stay readable on phone, laptop and TV.'],['Product graphics','Product shots and posts with type that sells one thing at a time.']].map(([a,b])=>`<li><h3>${a}</h3>${b}</li>`).join('');
 $('facts').innerHTML=FACTS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 $('steps').innerHTML=[['Brief','You share the footage, the goal, the deadline and a video you like.'],['First cut','Story, pacing and music in place, ready for you to watch.'],['Your notes','Tell me what feels off. Timestamps help, but plain words are fine.'],['Final polish','Color, sound, titles and captions, then exports for each platform.']].map(([a,b])=>`<li><h3>${a}</h3><span>${b}</span></li>`).join('');
-$('stage').innerHTML=`<video id="show" src="${SHOWREEL}.mp4" poster="${SHOWREEL}.jpg" controls playsinline preload="metadata" aria-label="Showreel"></video>`;
+$('stage').innerHTML=`<video id="show" src="${SHOWREEL}${AV1?'-av1':''}.mp4" poster="${SHOWREEL}.jpg" controls playsinline preload="metadata" aria-label="Showreel"></video>`;
 const v=$('show');
 $('tC').innerHTML=CUTS.map(([n,a],i)=>`<button data-t="${a}" style="flex:${(CUTS[i+1]?CUTS[i+1][1]:END)-a} 1 0">${n}</button>`).join('');
 $('tA').innerHTML=`<svg viewBox="0 0 ${WAVE.length*3} 40" preserveAspectRatio="none" aria-hidden="true"><path d="${[...WAVE].map((c,i)=>{const h=1+parseInt(c,36)/35*17;return `M${i*3+1.5} ${20-h}V${20+h}`}).join('')}" stroke="#d6fff3" stroke-width="1.7"/></svg>`;
